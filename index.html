@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>MoodStream · The social photo diary</title>
+<meta name="description" content="MoodStream is the social photo diary that makes spam posting fun and aesthetic. Dump everything, play with friends, customize the vibe." />
+<meta name="theme-color" content="#07030a" />
+<meta name="robots" content="index, follow" />
+<meta name="application-name" content="MoodStream" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MoodStream" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://ugc.moodstream.photos/home/" />
+<meta property="og:title" content="MoodStream · The social photo diary" />
+<meta property="og:description" content="Photo dumps with friends. Scrapbook it, film it, make it yours." />
+<meta property="og:image" content="https://ugc.moodstream.photos/home/assets/p-groupcam.jpg" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MoodStream · The social photo diary" />
+<meta name="twitter:description" content="Photo dumps with friends. Scrapbook it, film it, make it yours." />
+<meta name="twitter:image" content="https://ugc.moodstream.photos/home/assets/p-groupcam.jpg" />
+
+<!-- iOS smart banner -->
+<meta name="apple-itunes-app" content="app-id=1436452656" />
+
+<link rel="canonical" href="https://ugc.moodstream.photos/home/" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="apple-touch-icon" href="assets/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "MoodStream – Dump with Friends",
+      "description": "MoodStream is the social photo diary that makes spam posting fun and aesthetic. Dump everything, play with friends, customize the vibe.",
+      "url": "https://ugc.moodstream.photos/home/",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SocialNetworkingApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "downloadUrl": "https://apps.apple.com/us/app/moodstream-dump-with-friends/id1436452656",
+      "image": "https://ugc.moodstream.photos/home/assets/p-groupcam.jpg",
+      "publisher": { "@type": "Organization", "name": "MoodStream", "url": "https://moodstream.photos" }
+    },
+    {
+      "@type": "Organization",
+      "name": "MoodStream",
+      "url": "https://moodstream.photos",
+      "logo": "https://ugc.moodstream.photos/home/assets/icon.png",
+      "contactPoint": { "@type": "ContactPoint", "email": "contact@moodstream.photos", "contactType": "customer support" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- shared SVG defs: flower shape + gradients for the 3D blobs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="flower" d="" />
+    <radialGradient id="gPink" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffb3ec"/><stop offset=".35" stop-color="#ff3ec9"/><stop offset="1" stop-color="#b8007f"/></radialGradient>
+    <radialGradient id="gYellow" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff6b0"/><stop offset=".4" stop-color="#ffd21f"/><stop offset="1" stop-color="#e08a00"/></radialGradient>
+    <radialGradient id="gOrange" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".4" stop-color="#ff9a1f"/><stop offset="1" stop-color="#d4520a"/></radialGradient>
+    <radialGradient id="gPurple" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#d9a6ff"/><stop offset=".4" stop-color="#9b3dff"/><stop offset="1" stop-color="#5a0fc2"/></radialGradient>
+    <radialGradient id="gRed" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff9a8a"/><stop offset=".4" stop-color="#ff2d55"/><stop offset="1" stop-color="#b3002a"/></radialGradient>
+    <radialGradient id="gShine" cx="30%" cy="25%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <symbol id="sparkle" viewBox="-10 -10 20 20"><path d="M0-10C1 -3 3 -1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top"><img src="assets/icon.png" alt="" width="32" height="32" /><span>moodstream</span></a>
+<a class="btn btn-pill" href="#download">Get the app</a>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+    <div class="meteor" style="left:92%;top:5%;--mw:200px;--delay:-7s;--md:11s"></div>
+    <div class="meteor" style="left:98%;top:22%;--mw:130px;--delay:-2s;--md:9s"></div>
+    <div class="meteor" style="left:78%;top:2%;--mw:170px;--delay:-5s;--md:10s"></div>
+    <div class="meteor" style="left:85%;top:35%;--mw:110px;--delay:-1s;--md:12s"></div>
+    <div class="meteor" style="left:70%;top:10%;--mw:150px;--delay:-9s;--md:13s"></div>
+  </div>
+
+  <div class="floaters" id="floaters" aria-hidden="true">
+    <div class="fl" data-depth="1.4" style="left:6%;top:16%"><div class="tube bob" style="--len:170px;--d:46px;--r:24deg;--dur:9s"></div></div>
+    <div class="fl" data-depth="0.8" style="left:24%;top:12%"><div class="orb bob" style="--s:78px;--dur:6s"></div></div>
+    <div class="fl" data-depth="1.2" style="left:18%;top:36%"><svg class="flower spin" viewBox="-50 -50 100 100" style="--s:130px;--dur:26s"><use href="#flower" fill="url(#gPink)"/><use href="#flower" fill="url(#gShine)"/></svg></div>
+    <div class="fl hide-sm" data-depth="0.5" style="left:30%;top:58%"><svg class="flower spin" viewBox="-50 -50 100 100" style="--s:44px;--dur:14s"><use href="#flower" fill="url(#gYellow)"/><use href="#flower" fill="url(#gShine)"/></svg></div>
+    <div class="fl" data-depth="1.6" style="left:-3%;top:56%"><div class="orb bob" style="--s:150px;--dur:8s"></div></div>
+    <div class="fl hide-sm" data-depth="0.9" style="left:10%;top:60%"><div class="orb bob" style="--s:96px;--dur:7s;--delay:-2s"></div></div>
+    <div class="fl" data-depth="2" style="left:9%;top:82%"><div class="xflower" style="--s:190px" data-hue="blue"></div></div>
+    <div class="fl hide-sm" data-depth="0.6" style="left:22%;top:72%"><div class="tube bob" style="--len:110px;--d:34px;--r:-6deg;--dur:7s;--stripe-a:#2bb7ff;--stripe-b:#7a5cff"></div></div>
+    <div class="fl" data-depth="1" style="left:-2%;top:86%"><svg class="flower spin" viewBox="-50 -50 100 100" style="--s:110px;--dur:30s"><use href="#flower" fill="url(#gOrange)"/><use href="#flower" fill="url(#gShine)"/></svg></div>
+
+    <div class="fl" data-depth="1.8" style="left:78%;top:4%"><div class="xflower" style="--s:220px" data-hue="blue"></div></div>
+    <div class="fl hide-sm" data-depth="0.7" style="left:72%;top:26%"><div class="tube bob" style="--len:120px;--d:30px;--r:-36deg;--dur:8s"></div></div>
+    <div class="fl" data-depth="1.3" style="left:84%;top:40%"><div class="orb bob" style="--s:120px;--dur:7.5s;--delay:-3s"></div></div>
+    <div class="fl" data-depth="2.2" style="left:93%;top:24%"><div class="orb bob" style="--s:190px;--dur:9s"></div></div>
+    <div class="fl hide-sm" data-depth="0.6" style="left:74%;top:50%"><svg class="flower spin" viewBox="-50 -50 100 100" style="--s:70px;--dur:18s"><use href="#flower" fill="url(#gPurple)"/><use href="#flower" fill="url(#gShine)"/></svg></div>
+    <div class="fl hide-sm" data-depth="0.5" style="left:88%;top:12%"><svg class="flower spin" viewBox="-50 -50 100 100" style="--s:46px;--dur:12s"><use href="#flower" fill="url(#gPink)"/><use href="#flower" fill="url(#gShine)"/></svg></div>
+    <div class="fl" data-depth="1.5" style="left:82%;top:72%"><div class="tube tube-rainbow bob" style="--len:190px;--d:70px;--r:-25deg;--dur:10s"></div></div>
+    <div class="fl hide-sm" data-depth="0.9" style="left:70%;top:80%"><div class="tube bob" style="--len:160px;--d:36px;--r:42deg;--dur:9s"></div></div>
+    <div class="fl" data-depth="0.8" style="left:44%;top:90%"><svg class="flower spin" viewBox="-50 -50 100 100" style="--s:80px;--dur:20s"><use href="#flower" fill="url(#gRed)"/><use href="#flower" fill="url(#gShine)"/></svg></div>
+
+    <!-- scrapbook polaroids drifting at the edges -->
+    <div class="fl pol-fl" data-depth="2.4" style="left:1%;top:24%"><figure class="pol bob" style="--r:-10deg;--dur:9s"><img src="assets/p-friends.jpg" alt="" /><figcaption>weekend in LA</figcaption><i class="tape"></i></figure></div>
+    <div class="fl pol-fl" data-depth="2.6" style="left:86%;top:52%"><figure class="pol bob" style="--r:9deg;--dur:10s"><img src="assets/p-groupcam.jpg" alt="" /><figcaption>group cam &lt;3</figcaption><i class="tape"></i></figure></div>
+    <div class="fl pol-fl hide-sm" data-depth="2.2" style="left:60%;top:2%"><figure class="pol pol-sm bob" style="--r:6deg;--dur:8s"><img src="assets/p-cottoncandy.jpg" alt="" /><figcaption>sugar rush</figcaption><i class="tape"></i></figure></div>
+    <div class="fl pol-fl hide-sm" data-depth="2.3" style="left:26%;top:84%"><figure class="pol pol-sm bob" style="--r:-5deg;--dur:9.5s"><img src="assets/p-corndog.jpg" alt="" /><figcaption>food &amp; friends</figcaption><i class="tape"></i></figure></div>
+
+    <svg class="twinkle" style="left:34%;top:20%;--s:22px;--c:#ffe14a"><use href="#sparkle"/></svg>
+    <svg class="twinkle" style="left:66%;top:16%;--s:16px;--c:#ff3ec9;--delay:-1s"><use href="#sparkle"/></svg>
+    <svg class="twinkle" style="left:62%;top:70%;--s:26px;--c:#2bb7ff;--delay:-2s"><use href="#sparkle"/></svg>
+    <svg class="twinkle" style="left:36%;top:74%;--s:14px;--c:#fff;--delay:-.5s"><use href="#sparkle"/></svg>
+  </div>
+
+  <div class="hero-core" id="heroCore">
+    <h1 class="logo">
+      <span class="x3d logo-word" data-depth="30" data-palette="blue" data-logo-anim="1">moodstream</span>
+    </h1>
+    <p class="tag-big">scrapbook&nbsp;your&nbsp;life</p>
+    <div class="cta-row">
+      <a class="btn btn-store" href="https://apps.apple.com/us/app/moodstream-dump-with-friends/id1436452656" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.59-.75 2.98-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.42-.93-2.43-3.68zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.03.08 2.07-.52 2.71-1.29z"/></svg>
+        <span><small>Download on the</small>App Store</span>
+      </a>
+      <a class="btn btn-android" href="https://forms.gle/7Lokxc1VVHRRDr3Y7" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.45 11.45 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+        <span><small>Join the</small>Android Waitlist</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RIBBONS ============ -->
+<section class="ribbons" aria-hidden="true">
+  <div class="ribbon ribbon-a"><div class="ribbon-track">
+    <span>dump everything <i>✺</i> play with friends <i>✺</i> customize the vibe <i>✺</i> real film aesthetic <i>✺</i> memories keep stacking <i>✺</i>&nbsp;</span>
+    <span>dump everything <i>✺</i> play with friends <i>✺</i> customize the vibe <i>✺</i> real film aesthetic <i>✺</i> memories keep stacking <i>✺</i>&nbsp;</span>
+  </div></div>
+  <div class="ribbon ribbon-b"><div class="ribbon-track rev">
+    <span>photo dumps <b>with friends</b> ★ group cam ★ scrapbook ★ <b>magic text</b> ★ mood board ★ film grain ★&nbsp;</span>
+    <span>photo dumps <b>with friends</b> ★ group cam ★ scrapbook ★ <b>magic text</b> ★ mood board ★ film grain ★&nbsp;</span>
+  </div></div>
+</section>
+
+<!-- ============ SCRAPBOOK ============ -->
+<section class="scrap" id="scrapbook">
+  <div class="section-head">
+    <h2 class="h2">your camera roll,<br><span class="grad-text">but ✦ way cuter</span></h2>
+    <p class="lede">The friendships, obsessions, inside jokes and everyday memories that make you <em>you</em>.</p>
+  </div>
+
+  <div class="board-wrap">
+  <div class="board" id="board">
+
+    <figure class="pol drag" style="left:3%;top:6%;--r:-7deg"><img src="assets/p-ewokcat.jpg" alt="Ewok cat" /><figcaption>i am cat</figcaption><i class="tape"></i></figure>
+    <figure class="pol drag" style="left:22%;top:2%;--r:5deg"><img src="assets/p-matcha.jpg" alt="Girl sipping matcha" /><figcaption>matcha era</figcaption><i class="tape tape-pink"></i></figure>
+    <figure class="pol drag" style="left:41%;top:10%;--r:-3deg"><img src="assets/p-party.jpg" alt="Friends dancing at sunset" /><figcaption>best night ever</figcaption><i class="tape tape-blue"></i></figure>
+    <figure class="pol drag" style="left:60%;top:0%;--r:8deg"><img src="assets/p-new.jpg" alt="" /><figcaption>the vibe</figcaption><i class="tape"></i></figure>
+    <figure class="pol drag" style="left:79%;top:8%;--r:-6deg"><img src="assets/p-beach.jpg" alt="Beach cut-out with rainbow outline" /><figcaption>beach day</figcaption><i class="tape tape-pink"></i></figure>
+    <figure class="pol drag" style="left:8%;top:50%;--r:4deg"><img src="assets/p-sushi.jpg" alt="Sushi dinner" /><figcaption>sushi train!!</figcaption><i class="tape tape-blue"></i></figure>
+    <figure class="pol drag" style="left:28%;top:46%;--r:-9deg"><img src="assets/newmood1.jpg" alt="Mood dump" /><figcaption>mood dump</figcaption><i class="tape"></i></figure>
+    <figure class="pol drag" style="left:50%;top:52%;--r:6deg"><img src="assets/p-shoes.jpg" alt="Sneakers in the grass" /><figcaption>park hang</figcaption><i class="tape tape-pink"></i></figure>
+    <figure class="pol drag" style="left:70%;top:48%;--r:-4deg"><img src="assets/p-mirrors.jpg" alt="Friend under disco mirrors" /><figcaption>disco brain</figcaption><i class="tape tape-blue"></i></figure>
+    <figure class="pol drag" style="left:87%;top:52%;--r:7deg"><img src="assets/p-matcha2.jpg" alt="Starbucks drinks" /><figcaption>coffee run</figcaption><i class="tape tape-pink"></i></figure>
+
+    <div class="sticker drag st-burst" style="left:17%;top:38%;--r:-12deg"><svg viewBox="-60 -60 120 120"><path class="burst" d=""/><text y="-2">NEW</text><text y="18">DUMP!</text></svg></div>
+    <div class="sticker drag st-bubble" style="left:37%;top:-2%;--r:8deg"><span>LOL</span></div>
+    <div class="sticker drag st-smile" style="left:89%;top:44%;--r:10deg"><img src="assets/icon.png" alt="MoodStream smiley sticker" /></div>
+    <div class="sticker drag st-label" style="left:57%;top:40%;--r:-6deg"><span>FUJI · 400</span></div>
+    <div class="sticker drag st-heart" style="left:46%;top:84%;--r:-14deg"><svg viewBox="0 0 100 90"><path d="M50 86C22 64 4 48 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 20-18 36-46 58Z"/></svg></div>
+    <div class="sticker drag st-flower" style="left:68%;top:86%;--r:0deg"><svg viewBox="-50 -50 100 100"><use href="#flower" fill="url(#gYellow)"/><use href="#flower" fill="url(#gShine)"/><circle r="12" fill="#ff8a00"/></svg></div>
+    <div class="doodle" style="left:2%;top:88%"><svg viewBox="0 0 220 70"><path d="M6 50C40 10 90 6 130 30s60 20 78 4" /><path d="M196 22l14 12-18 6"/></svg><span>us fr</span></div>
+    <div class="doodle doodle-2" style="left:86%;top:86%"><span>core memory ✶</span></div>
+
+    <div class="sticker drag st-emoji" style="left:92%;top:20%;--r:14deg">🌸</div>
+    <div class="sticker drag st-emoji" style="left:48%;top:33%;--r:-8deg">✨</div>
+    <div class="sticker drag st-emoji" style="left:4%;top:73%;--r:7deg">🎀</div>
+    <div class="sticker drag st-emoji" style="left:76%;top:69%;--r:-16deg">💫</div>
+    <div class="sticker drag st-emoji" style="left:31%;top:90%;--r:12deg">🍒</div>
+    <div class="sticker drag st-emoji" style="left:87%;top:2%;--r:-10deg">🌙</div>
+    <div class="sticker drag st-emoji" style="left:1%;top:30%;--r:14deg">🫶</div>
+    <div class="sticker drag st-emoji" style="left:14%;top:93%;--r:-8deg">🦋</div>
+    <div class="sticker drag st-emoji" style="left:63%;top:83%;--r:6deg">🫧</div>
+    <div class="sticker drag st-emoji" style="left:38%;top:-8%;--r:-14deg">💜</div>
+
+  </div>
+  <button class="shuffle" id="shuffle" type="button">✦ shuffle</button>
+  </div>
+</section>
+
+
+<!-- ============ MEMORIES HEADING ============ -->
+<div class="memories-head">
+  <h2 class="h2">sharing memories<br><span class="grad-text grad-2">never looked so good</span></h2>
+</div>
+
+<!-- ============ PHOTO RIVER ============ -->
+<section class="river" aria-label="Photo dump gallery">
+  <div class="river-row"><div class="river-track">
+    <img src="assets/p-friends.jpg" alt="" /><img src="assets/newmood1.jpg" alt="" /><img src="assets/p-sushi.jpg" alt="" /><img src="assets/p-kiss.jpg" alt="" /><img src="assets/rachel10_gold.jpg" alt="" /><img src="assets/p-matcha.jpg" alt="" /><img src="assets/p-corndog.jpg" alt="" />
+    <img src="assets/p-friends.jpg" alt="" /><img src="assets/newmood1.jpg" alt="" /><img src="assets/p-sushi.jpg" alt="" /><img src="assets/p-kiss.jpg" alt="" /><img src="assets/rachel10_gold.jpg" alt="" /><img src="assets/p-matcha.jpg" alt="" /><img src="assets/p-corndog.jpg" alt="" />
+  </div></div>
+  <div class="river-row"><div class="river-track rev">
+    <img src="assets/p-party.jpg" alt="" /><img src="assets/p-cottoncandy.jpg" alt="" /><img src="assets/newmood2.jpg" alt="" /><img src="assets/p-shoes.jpg" alt="" /><img src="assets/p-beach.jpg" alt="" /><img src="assets/rachel11_gold.jpg" alt="" /><img src="assets/p-mirrors.jpg" alt="" />
+    <img src="assets/p-party.jpg" alt="" /><img src="assets/p-cottoncandy.jpg" alt="" /><img src="assets/newmood2.jpg" alt="" /><img src="assets/p-shoes.jpg" alt="" /><img src="assets/p-beach.jpg" alt="" /><img src="assets/rachel11_gold.jpg" alt="" /><img src="assets/p-mirrors.jpg" alt="" />
+  </div></div>
+</section>
+
+<!-- ============ BOTTOM CTA ============ -->
+<section class="join-banner" id="download">
+  <div class="bubbles" aria-hidden="true">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+    <div class="bubble b6"></div>
+  </div>
+  <p class="join-text">join<br><span class="x3d join-num" data-depth="22" data-palette="blue" data-logo-anim="1" data-count="100000" data-suffix="+">100,000+</span><br>photo dumpers</p>
+  <div class="cta-row" style="margin-top:36px">
+    <a class="btn btn-store" href="https://apps.apple.com/us/app/moodstream-dump-with-friends/id1436452656" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.59-.75 2.98-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.03-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.42-.93-2.43-3.68zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.03.08 2.07-.52 2.71-1.29z"/></svg>
+      <span><small>Download on the</small>App Store</span>
+    </a>
+    <a class="btn btn-android" href="https://forms.gle/7Lokxc1VVHRRDr3Y7" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.45 11.45 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      <span><small>Join the</small>Android Waitlist</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-brand"><img src="assets/icon.png" alt="" width="28" height="28" /><span>moodstream</span></div>
+  <nav>
+    <a href="mailto:contact@moodstream.photos">contact@moodstream.photos</a>
+  </nav>
+  <p>© 2026 MoodStream</p>
+</footer>
+
+<div id="cursor" aria-hidden="true"></div>
+<script src="main.js"></script>
+</body>
+</html>
