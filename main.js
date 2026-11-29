@@ -63,7 +63,7 @@
     const isLogo = o.el.dataset.logoAnim === "1";
     for (let i = 1; i <= o.depth; i++) {
       const f = i / o.depth, band = Math.floor(i / 2) % 2 ? 9 : 0;
-      const _ph = ((t * 0.4 + f * 1.6) % (Math.PI * 2)) / (Math.PI * 2);
+      const _ph = ((t * 1.4 + f * 1.6) % (Math.PI * 2)) / (Math.PI * 2);
       const _tri = _ph < 0.5 ? _ph * 2 : 2 - _ph * 2;
       const hue = isLogo ? 230 + _tri * 100 : h;
       out.push(`${(dx * i * step).toFixed(1)}px ${(dy * i * step).toFixed(1)}px 0 hsl(${hue.toFixed(0)} ${s}% ${(58 - f * 30 + band).toFixed(0)}%)`);
