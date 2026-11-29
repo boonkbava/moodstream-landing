@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -24,7 +24,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: "Space Grotesk", -apple-system, sans-serif;
+      font-family: "Inter", system-ui, sans-serif;
       font-size: 16px;
       line-height: 1.75;
       min-height: 100vh;
@@ -108,8 +108,8 @@
     }
     header a {
       text-decoration: none;
-      font-family: "Syne", sans-serif;
-      font-weight: 800;
+      font-family: "Unbounded", sans-serif;
+      font-weight: 700;
       font-size: 18px;
       background: linear-gradient(90deg, var(--pink), var(--purple));
       -webkit-background-clip: text;
@@ -126,18 +126,18 @@
 
     /* ---------- hero ---------- */
     .page-label {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Space Mono", monospace;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: .18em;
       text-transform: uppercase;
       color: var(--pink);
       margin-bottom: 20px;
     }
     h1 {
-      font-family: "Syne", sans-serif;
-      font-size: clamp(44px, 8vw, 72px);
-      font-weight: 800;
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: 900;
       line-height: 1.0;
       letter-spacing: -.02em;
       background: linear-gradient(135deg, #fff 0%, var(--cyan) 45%, var(--purple) 85%);
@@ -147,9 +147,9 @@
       margin-bottom: 16px;
     }
     h1 em {
-      font-family: "Instrument Serif", serif;
-      font-style: italic;
-      font-size: 1.08em;
+      font-family: "Caveat", cursive;
+      font-style: normal;
+      font-size: 1.1em;
     }
     .hero-sub {
       font-size: 19px;
@@ -163,9 +163,9 @@
     .section { margin-bottom: 72px; }
 
     h2 {
-      font-family: "Syne", sans-serif;
-      font-size: clamp(26px, 4vw, 36px);
-      font-weight: 800;
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 900;
       letter-spacing: -.01em;
       line-height: 1.15;
       margin-bottom: 20px;
@@ -176,9 +176,9 @@
     h2.white { color: #fff; }
 
     .section-label {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Space Mono", monospace;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--purple);
@@ -244,14 +244,16 @@
   </div>
 
   <div class="floaties" aria-hidden="true">
-    <span class="fl-em" style="left:5%;top:12%;--fs:36px;--op:.14;--bl:1px;--dur2:16s;--delay:-3s;--r0:-12deg;--r1:6deg">📸</span>
-    <span class="fl-em" style="left:88%;top:8%;--fs:28px;--op:.12;--bl:2px;--dur2:19s;--delay:-8s;--r0:5deg;--r1:-10deg">✨</span>
-    <span class="fl-em" style="left:92%;top:35%;--fs:22px;--op:.1;--bl:3px;--dur2:13s;--delay:-5s;--r0:-5deg;--r1:12deg">🌸</span>
-    <span class="fl-em" style="left:3%;top:55%;--fs:30px;--op:.11;--bl:2px;--dur2:21s;--delay:-12s;--r0:8deg;--r1:-8deg">🎞️</span>
-    <span class="fl-em" style="left:80%;top:62%;--fs:24px;--op:.13;--bl:1px;--dur2:17s;--delay:-2s;--r0:-8deg;--r1:5deg">💫</span>
-    <span class="fl-em" style="left:10%;top:80%;--fs:20px;--op:.09;--bl:3px;--dur2:24s;--delay:-9s;--r0:4deg;--r1:-14deg">🎨</span>
-    <span class="fl-em" style="left:50%;top:5%;--fs:18px;--op:.08;--bl:4px;--dur2:18s;--delay:-6s;--r0:-6deg;--r1:10deg">⭐</span>
-    <span class="fl-em" style="left:70%;top:88%;--fs:26px;--op:.1;--bl:2px;--dur2:15s;--delay:-4s;--r0:10deg;--r1:-5deg">🫧</span>
+    <span class="fl-em" style="left:5%;top:12%;--fs:52px;--op:.18;--bl:1px;--dur2:16s;--delay:-3s;--r0:-12deg;--r1:6deg">📸</span>
+    <span class="fl-em" style="left:88%;top:8%;--fs:44px;--op:.16;--bl:1px;--dur2:19s;--delay:-8s;--r0:5deg;--r1:-10deg">✨</span>
+    <span class="fl-em" style="left:91%;top:32%;--fs:40px;--op:.15;--bl:2px;--dur2:13s;--delay:-5s;--r0:-5deg;--r1:12deg">🥰</span>
+    <span class="fl-em" style="left:3%;top:50%;--fs:46px;--op:.15;--bl:1px;--dur2:21s;--delay:-12s;--r0:8deg;--r1:-8deg">🎞️</span>
+    <span class="fl-em" style="left:80%;top:60%;--fs:38px;--op:.17;--bl:1px;--dur2:17s;--delay:-2s;--r0:-8deg;--r1:5deg">💫</span>
+    <span class="fl-em" style="left:10%;top:78%;--fs:42px;--op:.14;--bl:2px;--dur2:24s;--delay:-9s;--r0:4deg;--r1:-14deg">🎨</span>
+    <span class="fl-em" style="left:48%;top:4%;--fs:36px;--op:.13;--bl:2px;--dur2:18s;--delay:-6s;--r0:-6deg;--r1:10deg">🌸</span>
+    <span class="fl-em" style="left:70%;top:85%;--fs:40px;--op:.15;--bl:1px;--dur2:15s;--delay:-4s;--r0:10deg;--r1:-5deg">🫧</span>
+    <span class="fl-em" style="left:25%;top:20%;--fs:34px;--op:.11;--bl:3px;--dur2:20s;--delay:-7s;--r0:-9deg;--r1:7deg">🤩</span>
+    <span class="fl-em" style="left:60%;top:70%;--fs:38px;--op:.13;--bl:2px;--dur2:22s;--delay:-10s;--r0:6deg;--r1:-11deg">💖</span>
   </div>
 
   <div class="sparkle-field" aria-hidden="true">
@@ -291,7 +293,7 @@
 
     <div class="section">
       <span class="section-label">Mission</span>
-      <h2 class="cyan">Make sharing<br><em style="font-family:'Instrument Serif',serif;font-style:italic">feel human again.</em></h2>
+      <h2 class="cyan">Make sharing<br><em style="font-family:'Caveat',cursive;font-style:normal;font-size:1.15em">feel human again.</em></h2>
       <p>Our mission is to make sharing our lives more creative, personal, and fun.</p>
       <p>We believe every moment has a story worth sharing, every person has something unique to express, and the best memories are the ones we make together.</p>
       <p>We're here to inspire a new generation to create freely, celebrate the little things, and connect through shared experiences. Together, we're making social media feel more human, one moment at a time.</p>
@@ -309,7 +311,7 @@
 
     <div class="card card-pink">
       <span class="card-emoji">✊</span>
-      <h2 class="pink" style="font-size:clamp(20px,3vw,26px);margin-bottom:14px">The Future of Creativity<br>Belongs to Us, Not AI.</h2>
+      <h2 class="pink" style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.8vw,24px);margin-bottom:14px">The Future of Creativity<br>Belongs to Us, Not AI.</h2>
       <p>We believe AI should empower human creativity, not replace it. In a world increasingly filled with AI-generated content, we want to celebrate what makes us human the real moments, personal touches, and little imperfections that make every creation uniquely ours.</p>
       <br>
       <p>That's why we're building MoodStream to put creativity back in your hands. Because the future of creativity should be shaped by people, not generated for them.</p>
