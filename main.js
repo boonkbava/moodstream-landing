@@ -97,6 +97,25 @@
       my = (e.clientY / innerHeight) * 2 - 1;
     }, { passive: true });
   }
+
+  if (!finePointer && !reduce && window.DeviceOrientationEvent) {
+    const startGyro = () => {
+      addEventListener("deviceorientation", (e) => {
+        if (e.gamma === null) return;
+        mx = clamp(e.gamma / 25, -1, 1);
+        my = clamp((e.beta - 30) / 25, -1, 1);
+      }, { passive: true });
+    };
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      addEventListener("touchstart", function req() {
+        DeviceOrientationEvent.requestPermission().then(s => { if (s === "granted") startGyro(); }).catch(() => {});
+        removeEventListener("touchstart", req);
+      }, { once: true });
+    } else {
+      startGyro();
+    }
+  }
+
   const loop = (now) => {
     cmx += (mx - cmx) * 0.07;
     cmy += (my - cmy) * 0.07;
