@@ -5,8 +5,11 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WZDE1MR79H');</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About — MoodStream</title>
+  <title>About MoodStream</title>
   <link rel="icon" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -15,25 +18,98 @@
       --blue: #1f5bff;
       --cyan: #2bb7ff;
       --bg: #08060f;
-      --surface: #110e1e;
       --text: #e8e0ff;
       --muted: #9b93c0;
     }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Space Grotesk", -apple-system, sans-serif;
       font-size: 16px;
       line-height: 1.75;
       min-height: 100vh;
+      overflow-x: hidden;
     }
+
+    /* ---------- ambient bg ---------- */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .18;
+      animation: drift var(--dur, 18s) ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--purple); top: -100px; right: -80px; --dur: 20s; }
+    .orb-2 { width: 300px; height: 300px; background: var(--pink); bottom: 20%; left: -60px; --dur: 15s; animation-delay: -6s; }
+    .orb-3 { width: 240px; height: 240px; background: var(--cyan); top: 40%; right: 10%; --dur: 22s; animation-delay: -11s; opacity: .12; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 40px) scale(1.08); }
+    }
+
+    /* floating emojis */
+    .floaties {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .fl-em {
+      position: absolute;
+      font-size: var(--fs, 28px);
+      opacity: var(--op, .18);
+      filter: blur(var(--bl, 0px));
+      animation: floatUp var(--dur2, 14s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+      user-select: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(var(--r0, -8deg)); }
+      to   { transform: translateY(-24px) rotate(var(--r1, 8deg)); }
+    }
+
+    /* sparkles */
+    .sparkle-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sp {
+      position: absolute;
+      width: var(--sw, 6px);
+      height: var(--sw, 6px);
+      border-radius: 50%;
+      background: var(--sc, #fff);
+      opacity: 0;
+      animation: twinkle var(--sd, 3s) ease-in-out infinite;
+      animation-delay: var(--sdelay, 0s);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(.5); }
+      50% { opacity: var(--sop, .6); transform: scale(1); }
+    }
+
+    /* ---------- layout ---------- */
     header {
+      position: relative;
+      z-index: 10;
       padding: 24px 24px 20px;
       border-bottom: 1px solid rgba(155,61,255,.15);
+      backdrop-filter: blur(12px);
+      background: rgba(8,6,15,.5);
     }
     header a {
       text-decoration: none;
-      font-weight: 700;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
       font-size: 18px;
       background: linear-gradient(90deg, var(--pink), var(--purple));
       -webkit-background-clip: text;
@@ -41,100 +117,181 @@
       background-clip: text;
     }
     main {
-      max-width: 740px;
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 64px 24px 100px;
+      padding: 72px 24px 110px;
     }
+
+    /* ---------- hero ---------- */
     .page-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .18em;
       text-transform: uppercase;
       color: var(--pink);
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
     h1 {
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 900;
-      line-height: 1.1;
-      background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--purple) 100%);
+      font-family: "Syne", sans-serif;
+      font-size: clamp(44px, 8vw, 72px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--cyan) 45%, var(--purple) 85%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 48px;
+      margin-bottom: 16px;
     }
-    .section {
-      margin-bottom: 64px;
+    h1 em {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 1.08em;
     }
+    .hero-sub {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 56px;
+      line-height: 1.65;
+    }
+
+    /* ---------- sections ---------- */
+    .section { margin-bottom: 72px; }
+
     h2 {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--cyan);
+      font-family: "Syne", sans-serif;
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.15;
       margin-bottom: 20px;
+    }
+    h2.pink  { background: linear-gradient(135deg, var(--pink), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2.cyan  { background: linear-gradient(135deg, var(--cyan), var(--blue));   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2.gold  { background: linear-gradient(135deg, #ffe14a, var(--pink));        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h2.white { color: #fff; }
+
+    .section-label {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 12px;
+      display: block;
     }
     p {
       color: var(--muted);
       margin-bottom: 18px;
       font-size: 17px;
+      line-height: 1.8;
     }
     p:last-child { margin-bottom: 0; }
-    .highlight {
-      background: linear-gradient(135deg, rgba(155,61,255,.12), rgba(43,183,255,.08));
-      border: 1px solid rgba(155,61,255,.2);
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 64px;
+
+    /* ---------- callout cards ---------- */
+    .card {
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 24px;
     }
-    .highlight p {
+    .card-purple {
+      background: linear-gradient(135deg, rgba(155,61,255,.13), rgba(43,183,255,.07));
+      border: 1px solid rgba(155,61,255,.22);
+    }
+    .card-pink {
+      background: linear-gradient(135deg, rgba(255,62,201,.12), rgba(155,61,255,.1));
+      border: 1px solid rgba(255,62,201,.22);
+    }
+    .card-cyan {
+      background: linear-gradient(135deg, rgba(43,183,255,.1), rgba(31,91,255,.08));
+      border: 1px solid rgba(43,183,255,.2);
+    }
+    .card p {
       font-size: 18px;
       font-weight: 500;
       color: var(--text);
       line-height: 1.65;
+      margin-bottom: 0;
     }
+    .card-emoji {
+      font-size: 32px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
     .divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(155,61,255,.25), transparent);
-      margin: 56px 0;
+      background: linear-gradient(90deg, transparent, rgba(155,61,255,.22), transparent);
+      margin: 64px 0;
     }
-    .future-box {
-      background: linear-gradient(135deg, rgba(255,62,201,.1), rgba(155,61,255,.1));
-      border: 1px solid rgba(255,62,201,.2);
-      border-radius: 16px;
-      padding: 32px;
-    }
-    .future-box h2 {
-      color: var(--pink);
-      margin-bottom: 20px;
-    }
+
     a { color: var(--cyan); text-underline-offset: 3px; }
     a:hover { color: var(--pink); }
   </style>
 </head>
 <body>
+
+  <!-- ambient background -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="floaties" aria-hidden="true">
+    <span class="fl-em" style="left:5%;top:12%;--fs:36px;--op:.14;--bl:1px;--dur2:16s;--delay:-3s;--r0:-12deg;--r1:6deg">📸</span>
+    <span class="fl-em" style="left:88%;top:8%;--fs:28px;--op:.12;--bl:2px;--dur2:19s;--delay:-8s;--r0:5deg;--r1:-10deg">✨</span>
+    <span class="fl-em" style="left:92%;top:35%;--fs:22px;--op:.1;--bl:3px;--dur2:13s;--delay:-5s;--r0:-5deg;--r1:12deg">🌸</span>
+    <span class="fl-em" style="left:3%;top:55%;--fs:30px;--op:.11;--bl:2px;--dur2:21s;--delay:-12s;--r0:8deg;--r1:-8deg">🎞️</span>
+    <span class="fl-em" style="left:80%;top:62%;--fs:24px;--op:.13;--bl:1px;--dur2:17s;--delay:-2s;--r0:-8deg;--r1:5deg">💫</span>
+    <span class="fl-em" style="left:10%;top:80%;--fs:20px;--op:.09;--bl:3px;--dur2:24s;--delay:-9s;--r0:4deg;--r1:-14deg">🎨</span>
+    <span class="fl-em" style="left:50%;top:5%;--fs:18px;--op:.08;--bl:4px;--dur2:18s;--delay:-6s;--r0:-6deg;--r1:10deg">⭐</span>
+    <span class="fl-em" style="left:70%;top:88%;--fs:26px;--op:.1;--bl:2px;--dur2:15s;--delay:-4s;--r0:10deg;--r1:-5deg">🫧</span>
+  </div>
+
+  <div class="sparkle-field" aria-hidden="true">
+    <div class="sp" style="left:15%;top:20%;--sc:#ff3ec9;--sw:5px;--sop:.5;--sd:2.8s;--sdelay:0s"></div>
+    <div class="sp" style="left:72%;top:14%;--sc:#2bb7ff;--sw:4px;--sop:.6;--sd:3.5s;--sdelay:-1.2s"></div>
+    <div class="sp" style="left:85%;top:45%;--sc:#9b3dff;--sw:6px;--sop:.45;--sd:4s;--sdelay:-2s"></div>
+    <div class="sp" style="left:30%;top:70%;--sc:#fff;--sw:3px;--sop:.5;--sd:2.4s;--sdelay:-.8s"></div>
+    <div class="sp" style="left:55%;top:30%;--sc:#ff3ec9;--sw:4px;--sop:.4;--sd:3.2s;--sdelay:-1.6s"></div>
+    <div class="sp" style="left:8%;top:60%;--sc:#2bb7ff;--sw:5px;--sop:.5;--sd:3.8s;--sdelay:-.4s"></div>
+    <div class="sp" style="left:92%;top:72%;--sc:#ffe14a;--sw:4px;--sop:.55;--sd:2.6s;--sdelay:-2.2s"></div>
+    <div class="sp" style="left:42%;top:88%;--sc:#9b3dff;--sw:3px;--sop:.4;--sd:4.2s;--sdelay:-.6s"></div>
+  </div>
+
   <header>
     <a href="/">MoodStream</a>
   </header>
+
   <main>
     <p class="page-label">About us</p>
-    <h1>Built by creators,<br>for creators.</h1>
-
-    <div class="highlight">
-      <p>We're a small group of Gen Z friends, creatives, and dreamers who grew up sharing our lives online.</p>
-    </div>
+    <h1>Built by <em>creators,</em><br>for creators.</h1>
+    <p class="hero-sub">We're a small group of Gen Z friends, creatives, and dreamers who grew up sharing our lives online.</p>
 
     <div class="section">
-      <h2>Who We Are</h2>
+      <span class="section-label">Our story</span>
+      <h2 class="pink">We felt it too.</h2>
       <p>As much as we loved social media, we often felt limited by how we were expected to use it. We felt pressured to post a certain way, make everything look perfect, and hold back parts of who we really are. Sharing moments became more about how they looked to others than actually enjoying and appreciating them.</p>
       <p>We started MoodStream because we wanted something different. A place where creativity has no limits, every side of you belongs, and even the smallest moments are worth celebrating.</p>
-      <p>We're building the kind of social media we always wished existed — and we want you to be part of creating it with us.</p>
+      <p>We're building the kind of social media we always wished existed and we want you to be part of creating it with us.</p>
+    </div>
+
+    <div class="card card-purple">
+      <span class="card-emoji">🎯</span>
+      <p>We're building the kind of social media we always wished existed and we want you to be part of creating it with us.</p>
     </div>
 
     <div class="divider"></div>
 
     <div class="section">
-      <h2>Our Mission</h2>
+      <span class="section-label">Mission</span>
+      <h2 class="cyan">Make sharing<br><em style="font-family:'Instrument Serif',serif;font-style:italic">feel human again.</em></h2>
       <p>Our mission is to make sharing our lives more creative, personal, and fun.</p>
       <p>We believe every moment has a story worth sharing, every person has something unique to express, and the best memories are the ones we make together.</p>
       <p>We're here to inspire a new generation to create freely, celebrate the little things, and connect through shared experiences. Together, we're making social media feel more human, one moment at a time.</p>
@@ -143,18 +300,19 @@
     <div class="divider"></div>
 
     <div class="section">
-      <h2>What Is MoodStream?</h2>
-      <p>MoodStream is a creative social platform where you can capture, customize, and share your life through personal, evolving spaces called Streams.</p>
+      <span class="section-label">The app</span>
+      <h2 class="white">What is MoodStream?</h2>
+      <p>MoodStream is a creative social platform where you can capture, customize, and share your life through personal, evolving spaces called <strong style="color:var(--text)">Streams</strong>.</p>
       <p>Create different Streams around the people, interests, and experiences you love. Fill them with endless photo and video dumps, make them uniquely yours, and watch them grow into personalized collections of memories over time.</p>
       <p>Whether you're building your own digital scrapbook or capturing moments together with friends, MoodStream makes it easy to express every side of yourself, your way.</p>
     </div>
 
-    <div class="future-box">
-      <h2>The Future of Creativity Belongs to Us, Not AI.</h2>
-      <p>We believe AI should empower human creativity, not replace it.</p>
-      <p>In a world increasingly filled with AI-generated content, we want to celebrate what makes us human — the real moments, personal touches, and little imperfections that make every creation uniquely ours.</p>
-      <p>That's why we're building MoodStream to put creativity back in your hands. We embrace technology that helps you bring your ideas to life, while keeping your imagination, experiences, and individuality at the heart of everything you create.</p>
-      <p>Because the future of creativity should be shaped by people, not generated for them.</p>
+    <div class="card card-pink">
+      <span class="card-emoji">✊</span>
+      <h2 class="pink" style="font-size:clamp(20px,3vw,26px);margin-bottom:14px">The Future of Creativity<br>Belongs to Us, Not AI.</h2>
+      <p>We believe AI should empower human creativity, not replace it. In a world increasingly filled with AI-generated content, we want to celebrate what makes us human the real moments, personal touches, and little imperfections that make every creation uniquely ours.</p>
+      <br>
+      <p>That's why we're building MoodStream to put creativity back in your hands. Because the future of creativity should be shaped by people, not generated for them.</p>
     </div>
   </main>
 </body>
